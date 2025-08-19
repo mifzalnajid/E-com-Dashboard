@@ -1,0 +1,84 @@
+/* General Styles */
+body, html {
+  height: 100%;
+  margin: 0;
+   font-family: 'Poppins', sans-serif;
+}
+
+/* Navigation (Using Bootstrap) */
+.navbar {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  width: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Footer */
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.footer {
+  text-align: center;
+  background-color: #f0f8ff;
+  padding: 10px;
+  margin-top: auto;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Forms (Register, Login, Product) - Bootstrap Used */
+.register, .product, .login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 80vh;
+}
+
+form {
+  width: 100%;
+  max-width: 350px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Product List (Bootstrap Grid) */
+.product-list {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.product-list .card {
+  transition: transform 0.3s;
+}
+
+.product-list .card:hover {
+  transform: translateY(-5px);
+}
+
+/* Search Box */
+.search-box {
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+  height: 40px;
+  border: 1px solid #007bff;
+  padding-left: 15px;
+  border-radius: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .register, .product, .login {
+    height: auto;
+    padding: 20px;
+  }
+}

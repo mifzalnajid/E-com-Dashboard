@@ -1,0 +1,659 @@
+------------------String Operations-------------------------
+import java.util.Scanner;
+class StringsOps{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a String:");
+        String input = sc.nextLine();
+        System.out.println("Length of String:"+input.length());
+        System.out.println("to upperString:"+input.toUpperCase());
+        System.out.println("Length of String:"+input.toLowerCase());
+        
+         System.out.println("Last Character:"+input.charAt(input.length()-1));
+            System.out.println("Last Character:"+input.substring(input.length()-3));
+    }
+}
+
+-----------------Student as 2 obejct-----------------------------
+
+class Student {
+    int rollNo;
+    String name;
+
+    // insert() method to initialize values
+    void insert(int r, String n) {
+        rollNo = r;
+        name = n;
+    }
+
+    // display() method to show student data
+    void display() {
+        System.out.println("Roll No: " + rollNo + ", Name: " + name);
+    }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        // Creating two Student objects
+        Student s1 = new Student();
+        Student s2 = new Student();
+
+        // Initializing values using insert() method
+        s1.insert(101, "Ali");
+        s2.insert(102, "Ahmed");
+
+        // Displaying student details
+        s1.display();
+        s2.display();
+    }
+}
+
+-------------------------------big of 2 by command line------------------------
+public class GreatestNumberCla{
+public static void main(String[] args) {
+if (args.length < 2) {
+System.out.println("Please provide two numbers as command line arguments.");
+return;
+}
+try {
+int num1 = Integer.parseInt(args[0]);
+int num2 = Integer.parseInt(args[1]);
+if (num1 > num2) {
+System.out.println("Greatest Number: " + num1);
+} else if (num2 > num1) {
+System.out.println("Greatest Number: " + num2);
+} else {
+System.out.println("Both numbers are equal.");
+}
+} catch (NumberFormatException e) {
+System.out.println("Invalid input. Please enter valid integers.");
+}
+}
+}
+
+--------------------this keyword and this method----------------
+class Example {
+int a, b;
+// Default constructor invoking parameterized constructor using this()
+Example() {
+this(10, 20);
+System.out.println("Default constructor called");
+}
+// Parameterized constructor
+Example(int a, int b) {
+this.a = a;
+this.b = b;
+System.out.println("Parameterized constructor called: a = " + this.a + ", b = " +
+this.b);
+}
+// Method to display values
+void display() {
+System.out.println("Values: a = " + this.a + ", b = " + this.b);
+}
+public static void main(String[] args) {
+Example obj1 = new Example(); // Invokes default constructor
+obj1.display();
+Example obj2 = new Example(30, 40); // Invokes parameterized constructor
+obj2.display();
+}
+}
+
+
+----------------------Type casting-------------------------------
+
+class TypeCastingDemo {
+public static void main(String[] args) {
+// Widening (Implicit) Type Casting
+int intValue = 100;
+double doubleValue = intValue; // Automatic conversion from int to double
+System.out.println("Widening Type Casting (int to double): " + doubleValue);
+// Narrowing (Explicit) Type Casting
+double doubleNum = 99.99;
+int intNum = (int) doubleNum;
+System.out.println("Narrowing Type Casting (double to int): " + intNum);
+// Type casting in expressions
+byte byteValue = 42;
+short shortValue = 1000;
+int result = byteValue + shortValue; 
+
+System.out.println("Type Casting in Expressions: " + result);
+// Character to int conversion
+char charValue = 'A';
+int asciiValue = charValue;
+System.out.println("Character to int conversion: " + asciiValue);
+// Int to char conversion
+int ascii = 66;
+char charFromInt = (char) ascii;
+System.out.println("Int to char conversion: " + charFromInt);
+}
+}
+
+
+---------------------------------1D array------------------------
+import java.util.Scanner;
+class OneDArrayDemo {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+System.out.print("Enter the number of elements: ");
+int size = scanner.nextInt();
+int[] numbers = new int[size];
+// Reading array elements
+System.out.println("Enter " + size + " integers:");
+for (int i = 0; i < size; i++) {
+numbers[i] = scanner.nextInt();
+}
+// Displaying array elements
+System.out.println("You entered:");
+for (int num : numbers) {
+System.out.print(num + " ");
+}
+scanner.close();
+}
+}
+
+
+
+------------------------------Shorting array -------------------
+import java.util.Arrays;
+import java.util.Scanner;
+class NameSorting {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+System.out.print("Enter the number of names: ");
+int size = scanner.nextInt();
+scanner.nextLine(); // Consume newline
+String[] names = new String[size];
+// Reading names
+System.out.println("Enter " + size + " names:");
+for (int i = 0; i < size; i++) {
+names[i] = scanner.nextLine();
+}
+// Sorting names in ascending order
+Arrays.sort(names);
+// Displaying sorted names
+System.out.println("Sorted names:");
+for (String name : names) {
+System.out.println(name);
+}
+scanner.close();
+}
+}
+
+
+--------------------Addition of two array------------------
+import java.util.Scanner;
+
+public class MatrixAddition {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Taking matrix size
+        System.out.print("Enter number of rows: ");
+        int rows = scanner.nextInt();
+        System.out.print("Enter number of columns: ");
+        int cols = scanner.nextInt();
+
+        // Declaring matrices
+        int[][] matrix1 = new int[rows][cols];
+        int[][] matrix2 = new int[rows][cols];
+        int[][] sumMatrix = new int[rows][cols];
+
+        // Input for first matrix
+        System.out.println("Enter elements of first matrix:");
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                matrix1[i][j] = scanner.nextInt();
+            }
+        }
+
+        // Input for second matrix
+        System.out.println("Enter elements of second matrix:");
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                matrix2[i][j] = scanner.nextInt();
+            }
+        }
+
+        // Adding the matrices
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                sumMatrix[i][j] = matrix1[i][j] + matrix2[i][j];
+            }
+        }
+
+        // Printing the sum matrix
+        System.out.println("Sum of the matrices:");
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                System.out.print(sumMatrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        scanner.close();
+    }
+}
+
+
+-------------------------multiplication of two array-------------------------
+
+import java.util.Scanner;
+
+public class ArrayMultiplication {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Taking size of the arrays
+        System.out.print("Enter the size of the arrays: ");
+        int size = scanner.nextInt();
+
+        // Declaring arrays
+        int[] array1 = new int[size];
+        int[] array2 = new int[size];
+        int[] resultArray = new int[size];
+
+        // Input for first array
+        System.out.println("Enter elements of first array:");
+        for (int i = 0; i < size; i++) {
+            array1[i] = scanner.nextInt();
+        }
+
+        // Input for second array
+        System.out.println("Enter elements of second array:");
+        for (int i = 0; i < size; i++) {
+            array2[i] = scanner.nextInt();
+        }
+
+        // Multiplying the arrays
+        for (int i = 0; i < size; i++) {
+            resultArray[i] = array1[i] * array2[i];
+        }
+
+        // Printing the result array
+        System.out.println("Multiplication of the arrays:");
+        for (int i = 0; i < size; i++) {
+            System.out.print(resultArray[i] + " ");
+        }
+
+        scanner.close();
+    }
+}
+
+
+------------------------Employe details with blood group--------------
+import java.util.Scanner;
+class Employee {
+	String name;
+	int age;
+	String bloodGroup;
+	float height;
+void readDetails() {
+	Scanner scanner = new Scanner(System.in);
+	System.out.print("Enter Employee Name: ");
+	name = scanner.nextLine();
+	System.out.print("Enter Age: ");
+	age = scanner.nextInt();
+	scanner.nextLine(); // Consume newline
+	System.out.print("Enter Blood Group: ");
+	bloodGroup = scanner.nextLine();
+	System.out.print("Enter Height (in cm): ");
+	height = scanner.nextFloat();
+scanner.close();
+}
+void displayDetails() {
+System.out.println("\nEmployee Details:");
+System.out.println("Name: " + name);
+System.out.println("Age: " + age);
+System.out.println("Blood Group: " + bloodGroup);
+System.out.println("Height: " + height + " cm");
+}
+public static void main(String[] args) {
+Employee emp = new Employee();
+emp.readDetails();
+emp.displayDetails();
+}
+}
+
+-------------------abstract classs and method-------------------
+// Abstract class
+abstract class Animal {
+    abstract void makeSound();
+
+    void sleep() {
+        System.out.println("Sleeping...");
+    }
+}
+
+class Dog extends Animal {
+    void makeSound() {
+        System.out.println("Dog barks: Woof Woof!");
+    }
+}
+
+public class AbstractDemo {
+    public static void main(String[] args) {
+        
+        Dog myDog = new Dog(); 
+        myDog.makeSound(); 
+        myDog.sleep(); 
+    }
+}
+
+
+-----------------------------------interface in java---------------------
+// Defining an interface
+interface Animal {
+    void makeSound(); // Abstract method (no body)
+}
+
+// Implementing the interface in a class
+class Dog implements Animal {
+    // Implementing the abstract method
+    @Override
+    public void makeSound() {
+        System.out.println("Dog barks: Woof Woof!");
+    }
+}
+
+public class InterfaceDemo {
+    public static void main(String[] args) {
+        Dog myDog = new Dog(); // Creating object of Dog class
+        myDog.makeSound(); // Calling implemented method
+    }
+}
+
+
+--------------------generic class------------------------
+
+// Defining a generic class
+class Box<T> {  // 'T' is a placeholder for any data type
+    private T value;
+    public Box(T value) {
+        this.value = value;
+    }
+    public T getValue() {
+        return value;
+    }
+}
+
+public class GenericDemo {
+    public static void main(String[] args) {
+        Box<Integer> intBox = new Box<>(10);
+        System.out.println("Integer Value: " + intBox.getValue());
+
+        Box<String> strBox = new Box<>("Hello");
+        System.out.println("String Value: " + strBox.getValue());
+    }
+}
+
+---------------------------Generic class with two parameter-----------------------------
+// Defining a generic class with two parameters
+class Pair<T, U> {  
+    private T first;
+    private U second;
+
+    public Pair(T first, U second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    public T getFirst() {
+        return first;
+    }
+    public U getSecond() {
+        return second;
+    }
+}
+
+public class GenericTwoParams {
+    public static void main(String[] args) {
+        Pair<Integer, String> pair1 = new Pair<>(1, "One");
+        System.out.println("Pair 1: " + pair1.getFirst() + ", " + pair1.getSecond());
+
+        Pair<String, Double> pair2 = new Pair<>("Price", 99.99);
+        System.out.println("Pair 2: " + pair2.getFirst() + ", " + pair2.getSecond());
+    }
+}
+
+
+--------------------------------Nested  class-----------------------
+import java.util.Scanner;
+// Outer class
+class OuterClass {
+private String message = "Hello from OuterClass!";
+// Non-static nested class (Inner class)
+class InnerClass {
+void display() {
+System.out.println("Message from InnerClass: " + message);
+}
+}
+}
+class NestedClassDemo {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+OuterClass outer = new OuterClass();
+OuterClass.InnerClass inner = outer.new InnerClass();
+inner.display();
+scanner.close();
+}
+
+
+------------------------------Static Nested classs---------------------------
+
+import java.util.Scanner;
+// Outer class
+class OuterClass {
+private static String message = "Hello from OuterClass!";
+// Static nested class
+static class StaticNestedClass {
+void display() {
+System.out.println("Message from StaticNestedClass: " + message);
+}
+}
+}
+// Main class to demonstrate a static nested class
+class NestedClassDemoo {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+// Creating an instance of StaticNestedClass
+OuterClass.StaticNestedClass nested = new OuterClass.StaticNestedClass();
+// Calling the method of StaticNestedClass
+nested.display();
+scanner.close();
+}
+}
+
+-----------------------Big Interger-------------------------------
+import java.math.BigInteger;
+import java.util.Scanner;
+public class BigIntegerArithmetic {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+// Taking input for large numbers
+System.out.print("Enter first large number: ");
+BigInteger num1 = new BigInteger(scanner.nextLine());
+System.out.print("Enter second large number: ");
+BigInteger num2 = new BigInteger(scanner.nextLine());
+// Performing arithmetic operations
+BigInteger sum = num1.add(num2);
+BigInteger difference = num1.subtract(num2);
+BigInteger product = num1.multiply(num2);
+BigInteger quotient = num1.divide(num2);
+BigInteger remainder = num1.remainder(num2);
+// Displaying results
+System.out.println("Sum: " + sum);
+System.out.println("Difference: " + difference);
+System.out.println("Product: " + product);
+System.out.println("Quotient: " + quotient);
+System.out.println("Remainder: " + remainder);
+scanner.close();
+}
+}
+
+----------------------------------Banking System ----------------------------------
+import java.util.Scanner;
+
+class BankAccount {
+    private double balance;
+
+    // Constructor to initialize balance
+    public BankAccount(double initialBalance) {
+        this.balance = initialBalance;
+    }
+
+    // Method to deposit money
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Successfully Deposited: $" + amount);
+        } else {
+            System.out.println("Invalid deposit amount!");
+        }
+    }
+
+    // Method to withdraw money
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Successfully Withdrawn: $" + amount);
+        } else {
+            System.out.println("Insufficient balance or invalid amount!");
+        }
+    }
+
+    // Method to check balance
+    public void checkBalance() {
+        System.out.println("Current Balance: $" + balance);
+    }
+}
+
+public class BankingApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Creating bank account with an initial balance
+        System.out.print("Enter initial balance: ");
+        double initialBalance = scanner.nextDouble();
+        BankAccount account = new BankAccount(initialBalance);
+
+        while (true) {
+            System.out.println("\n===== Banking Menu =====");
+            System.out.println("1. Deposit Money");
+            System.out.println("2. Withdraw Money");
+            System.out.println("3. Check Balance");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+            int choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter amount to deposit: ");
+                    double depositAmount = scanner.nextDouble();
+                    account.deposit(depositAmount);
+                    break;
+                case 2:
+                    System.out.print("Enter amount to withdraw: ");
+                    double withdrawAmount = scanner.nextDouble();
+                    account.withdraw(withdrawAmount);
+                    break;
+                case 3:
+                    account.checkBalance();
+                    break;
+                case 4:
+                    System.out.println("Thank you for using our banking system!");
+                    scanner.close();
+                    return;
+                default:
+                    System.out.println("Invalid option! Please try again.");
+            }
+        }
+    }
+}
+
+----------------------------------Thread in Java---------------
+
+class SingleThreadDemo extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Thread is running: " + i);
+            try {
+                Thread.sleep(1000); // 1-second delay
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        SingleThreadDemo thread = new SingleThreadDemo();
+        thread.start(); // Starting the thread
+
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Main method is executing: " + i);
+            try {
+                Thread.sleep(1000); // 1-second delay
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+-----------------------------Multi-Threading----------------------
+class MultiThreadDemo extends Thread {
+private String threadName;
+public MultiThreadDemo(String name) {
+this.threadName = name;
+}
+public void run() {
+for (int i = 1; i <= 5; i++) {
+System.out.println(threadName + " running: " + i);
+try {
+Thread.sleep(1000); // Pause execution for 1 second
+} catch (InterruptedException e) {
+System.out.println(threadName + " interrupted");
+}
+}
+}
+}
+public class MultiThreadExample {
+public static void main(String[] args) {
+MultiThreadDemo thread1 = new MultiThreadDemo("Thread 1");
+MultiThreadDemo thread2 = new MultiThreadDemo("Thread 2");
+thread1.start(); // Start first thread
+thread2.start(); // Start second thread
+for (int i = 1; i <= 5; i++) {
+System.out.println("Main thread running: " + i);
+try {
+Thread.sleep(1000);
+} catch (InterruptedException e) {
+System.out.println("Main thread interrupted");
+}
+}
+}
+}
+
+-------------------------Try, catch , ----------------
+import java.util.Scanner;
+public class ExceptionHandlingDemo {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+try {
+System.out.print("Enter numerator: ");
+int numerator = scanner.nextInt();
+System.out.print("Enter denominator: ");
+int denominator = scanner.nextInt();
+int result = numerator / denominator; // This may throw ArithmeticException
+System.out.println("Result: " + result);
+} catch (ArithmeticException e) {
+System.out.println("Error: Cannot divide by zero!");
+} catch (Exception e) {
+System.out.println("Error: Invalid input!");
+} finally {
+System.out.println("Execution completed.");
+scanner.close();
+}
+}
+}
+
+
